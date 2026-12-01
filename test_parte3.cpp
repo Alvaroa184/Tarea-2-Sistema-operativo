@@ -198,7 +198,7 @@ void probar_monitor_y_verificador(Politica pol, int L, int E, int K, int dur_lec
 }
 
 void probar_trazas_invalidas() {
-    // 1. Todas: lectora entra con escritora activa
+    //lectora entra con escritora activa//
     {
         std::vector<AnotacionTraza> t = {
             {0, Tipo::Escritora, Accion::Pide, -1},
@@ -212,7 +212,7 @@ void probar_trazas_invalidas() {
         assert(!r.ok && r.indice_violacion == 3);
     }
 
-    // 2. Todas: escritora entra con lectora activa
+    //escritora entra con lectora activa//
     {
         std::vector<AnotacionTraza> t = {
             {0, Tipo::Lectora, Accion::Pide, -1},
@@ -226,7 +226,7 @@ void probar_trazas_invalidas() {
         assert(!r.ok && r.indice_violacion == 3);
     }
 
-    // 3. Lectores: escritora entra con lectoras pendientes
+    //escritora entra con lectoras pendientes//
     {
         std::vector<AnotacionTraza> t = {
             {0, Tipo::Escritora, Accion::Pide, -1},
@@ -243,7 +243,7 @@ void probar_trazas_invalidas() {
         assert(!r.ok && r.indice_violacion == 5);
     }
 
-    // 4. Lectores: lectora pide sin escritora activa, siguiente anotacion no es su Entra
+    //lectora pide sin escritora activa, siguiente anotacion no es su Entra//
     {
         std::vector<AnotacionTraza> t = {
             {0, Tipo::Lectora, Accion::Pide, -1},
@@ -257,7 +257,7 @@ void probar_trazas_invalidas() {
         assert(!r.ok && r.indice_violacion == 1);
     }
 
-    // 5. Escritores: lectora entra con escritoras pendientes
+    //lectora entra con escritoras pendientes//
     {
         std::vector<AnotacionTraza> t = {
             {0, Tipo::Lectora, Accion::Pide, -1},
@@ -274,7 +274,7 @@ void probar_trazas_invalidas() {
         assert(!r.ok && r.indice_violacion == 4);
     }
 
-    // 6. FIFO: turno fuera de orden
+    //turno fuera de orden//
     {
         std::vector<AnotacionTraza> t = {
             {0, Tipo::Lectora, Accion::Pide, 0},
@@ -316,7 +316,7 @@ void probar_medicion() {
     std::cout << "[medicion] ok\n";
 }
 
-} // namespace
+}
 
 int main() {
     probar_medicion();

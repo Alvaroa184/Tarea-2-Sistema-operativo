@@ -6,7 +6,7 @@ ResultadoVerificacion fallo(long indice, long evidencia, const std::string& regl
     return ResultadoVerificacion{false, evidencia, indice, regla};
 }
 
-} // namespace
+}
 
 ResultadoVerificacion verificar_traza(
     const std::vector<AnotacionTraza>& traza,

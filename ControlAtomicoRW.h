@@ -33,14 +33,13 @@ public:
 
 private:
     /*
-     * Palabra de estado empaquetada (64 bits):
      * - Bits  0..15 (16 bits): lectoras_activas     [0 .. 65535]
      * - Bit      16 ( 1 bit ): escritora_activa     [0 .. 1]
      * - Bits 17..32 (16 bits): escritoras_esperando [0 .. 65535]
      * - Bits 33..63 (31 bits): sin uso (0)
      *
      * Con L + E <= 1000 (R1), tanto lectoras_activas como escritoras_esperando
-     * están acotadas por 1000 << 65535, por lo que ningún campo se desborda.
+     * están acotadas por 1000 << 65535, por lo que ningun campo se desborda.
      */
     static constexpr std::uint64_t MASK_LECTORAS = 0xFFFFULL;
     static constexpr std::uint64_t UNO_LECTORA = 1ULL;
